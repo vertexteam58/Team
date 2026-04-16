@@ -1,0 +1,622 @@
+/* =========================
+   RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   THEME VARIABLES
+========================= */
+
+/* LIGHT MODE (DEFAULT) */
+:root {
+  --bg: #f8fafc;
+  --text: #0f172a;
+  --muted: #64748b;
+  --card: #ffffff;
+
+  /* JSL FastLine–style gradient */
+  --grad: linear-gradient(135deg, #00f5a0, #00d9f5, #7c7cff);
+  --grad-dark: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+
+  --header-bg: #1e3a8a;
+  --table-header: #1e40af;
+  --row-alt: #f3f4f6;
+  --hover: #e0e7ff;
+}
+
+/* DARK MODE */
+body.dark {
+  --bg: #0b1220;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --card: #111827;
+
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+
+  --header-bg: #1f2937;
+  --table-header: #3b82f6;
+  --row-alt: #1e293b;
+  --hover: #374151;
+}
+
+/* =========================
+   BASE
+========================= */
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s ease, color 0.3s ease;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  z-index: 1000;
+  transition: background 0.3s ease;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-logo-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu li {
+  margin-left: 2rem;
+}
+
+.nav-menu a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+  color: #00d9f5;
+}
+
+.theme-toggle {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--text);
+  color: var(--text);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--grad);
+  color: white;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero {
+  background: var(--grad);
+  text-align: center;
+  padding: 5rem 1rem 6rem;
+  position: relative;
+  margin-top: 80px; /* Account for fixed navbar */
+}
+
+body.dark .hero {
+  background: var(--grad-dark);
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  animation: fadeInUp 1s ease-out;
+}
+
+.tagline {
+  margin-top: 0.6rem;
+  opacity: 0.85;
+  font-size: 1.2rem;
+  animation: fadeInUp 1.2s ease-out;
+}
+
+.logo-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.logo {
+  width: 120px;
+  height: auto;
+  border-radius: 100px;
+  border: 3px solid rgba(255, 255, 255, 0.8);
+  animation: pulse 2s infinite;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* =========================
+   SECTIONS
+========================= */
+.section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 5rem 2rem;
+  animation: fadeInUp 1s ease-out;
+}
+
+.section h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: var(--text);
+}
+
+.section-desc {
+  text-align: center;
+  max-width: 720px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+/* =========================
+   GRID & CARDS
+========================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.card {
+  background: var(--card);
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 1s ease-out;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+.card p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* =========================
+   FOCUS CARDS
+========================= */
+.focus-card {
+  text-align: center;
+  overflow: hidden;
+}
+
+.focus-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 15px 15px 0 0;
+  transition: transform 0.3s ease;
+}
+
+.focus-card:hover .focus-img {
+  transform: scale(1.05);
+}
+
+.focus-card h3 {
+  padding: 1rem;
+  margin: 0;
+  background: var(--card);
+  border-radius: 0 0 20px 20px;
+}
+
+/* =========================
+   TEAM
+========================= */
+.team-card {
+  text-align: center;
+}
+
+.team-photo {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 1.5rem;
+  transition: transform 0.3s ease;
+}
+
+.team-card:hover .team-photo {
+  transform: scale(1.05);
+}
+
+.team-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.role {
+  font-weight: 600;
+  color: #00d9f5;
+  margin-bottom: 1rem;
+}
+
+/* =========================
+   PROJECTS
+========================= */
+.project-card .btn {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--grad);
+  color: white;
+  text-decoration: none;
+  border-radius: 25px;
+  transition: background 0.3s ease;
+}
+
+.project-card .btn:hover {
+  background: var(--grad-dark);
+}
+
+/* =========================
+   CONTACT
+========================= */
+.contact-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.contact-info h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.contact-details p {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.contact-form {
+  background: var(--card);
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #00d9f5;
+}
+
+.btn {
+  padding: 0.75rem 2rem;
+  background: var(--grad);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background: var(--grad-dark);
+}
+
+/* =========================
+   CTA
+========================= */
+.cta {
+  background: var(--grad-dark);
+  color: #ffffff;
+  text-align: center;
+  padding: 5rem 2rem;
+}
+
+.cta h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.cta p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.cta button {
+  margin: 0 1rem 1rem;
+  padding: 1rem 2rem;
+  border-radius: 30px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--grad);
+  transition: transform 0.3s ease;
+}
+
+.cta button:hover {
+  transform: scale(1.05);
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  background: transparent;
+}
+
+body.dark footer {
+  background: #020617;
+}
+
+/* =========================
+   TIMETABLE
+========================= */
+header {
+  text-align: center;
+  padding: 2rem 0;
+  background-color: var(--header-bg);
+  color: white;
+  transition: background-color 0.3s;
+  margin-top: 80px;
+}
+
+.timetable-container {
+  max-width: 1000px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s;
+}
+
+th,
+td {
+  padding: 15px;
+  text-align: center;
+  border: 1px solid var(--muted);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+th {
+  background-color: var(--table-header);
+  color: white;
+  font-weight: 600;
+}
+
+tr:nth-child(even) {
+  background-color: var(--row-alt);
+}
+
+tr:hover {
+  background-color: var(--hover);
+}
+
+.task {
+  text-align: left;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .nav-menu {
+    margin-top: 1rem;
+  }
+
+  .nav-menu li {
+    margin: 0 1rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .section {
+    padding: 3rem 1rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-container {
+    grid-template-columns: 1fr;
+  }
+
+  .cta button {
+    display: block;
+    width: 100%;
+    margin: 0.5rem 0;
+  }
+}
+
+/* =========================
+   TIMETABLE
+========================= */
+header {
+  text-align: center;
+  padding: 1rem 0;
+  background-color: var(--header-bg);
+  color: white;
+  transition: background-color 0.3s;
+}
+
+.timetable-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s;
+}
+
+th,
+td {
+  padding: 12px;
+  text-align: center;
+  border: 1px solid #ddd;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+th {
+  background-color: var(--table-header);
+  color: white;
+}
+
+tr:nth-child(even) {
+  background-color: var(--row-alt);
+}
+
+tr:hover {
+  background-color: var(--hover);
+}
+
+.task {
+  text-align: left;
+}
+
+.theme-toggle-timetable {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  padding: 8px 16px;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.theme-toggle-timetable:hover {
+  background-color: #2563eb;
+}
