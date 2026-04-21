@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vertex Team Admin Dashboard</title>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png" />
+  </head>
+  <body class="dark admin-dashboard">
+    <div class="dashboard-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <img src="favicon.png" alt="Vertex Team" class="sidebar-brand-icon" />
+          <div>
+            <span>Vertex</span>
+            <strong>Team</strong>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a class="sidebar-link active" href="#">
+            <span class="icon">🏠</span>
+            Dashboard
+          </a>
+          <a class="sidebar-link" href="#team-management">
+            <span class="icon">👥</span>
+            Team Management
+          </a>
+          <a class="sidebar-link" href="#content-manager">
+            <span class="icon">📄</span>
+            Content Manager
+          </a>
+          <a class="sidebar-link" href="#media-library">
+            <span class="icon">🖼️</span>
+            Media Library
+          </a>
+          <a class="sidebar-link" href="#projects-panel">
+            <span class="icon">🚀</span>
+            Projects
+          </a>
+          <a class="sidebar-link" href="#analytics-panel">
+            <span class="icon">📈</span>
+            Analytics
+          </a>
+          <a class="sidebar-link" href="#messages-panel">
+            <span class="icon">💬</span>
+            Messages
+          </a>
+          <a class="sidebar-link" href="#settings-panel">
+            <span class="icon">⚙️</span>
+            Settings
+          </a>
+          <a class="sidebar-link" href="#admin-control">
+            <span class="icon">🔐</span>
+            Admin Control
+          </a>
+          <a class="sidebar-link logout-link" href="#logout">
+            <span class="icon">⏻</span>
+            Logout
+          </a>
+        </nav>
+      </aside>
+
+      <main class="dashboard-main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <div class="search-wrap">
+              <span class="search-icon">🔍</span>
+              <input
+                type="search"
+                placeholder="Search teams, projects, content..."
+              />
+            </div>
+          </div>
+          <div class="topbar-right">
+            <button class="topbar-btn" id="notificationsBtn">
+              <span class="icon">🔔</span>
+            </button>
+            <button class="topbar-btn" id="themeToggle">🌙</button>
+            <div class="profile-pill">
+              <span class="profile-avatar">AT</span>
+              <div>
+                <p>Admin User</p>
+                <small>Administrator</small>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="dashboard-header">
+          <div>
+            <p class="eyebrow">Control Center</p>
+            <h1>Welcome back, Admin 👋</h1>
+            <p class="subtext">
+              Monitor team activity, manage content, and keep the system secure.
+            </p>
+          </div>
+          <div class="header-actions">
+            <button class="btn outlined" id="newReportBtn">New Report</button>
+            <button class="btn" id="syncBtn">Sync Now</button>
+          </div>
+        </section>
+
+        <section class="stats-grid">
+          <div class="stat-card gradient-card">
+            <p>Total Members</p>
+            <h2>42</h2>
+            <span class="tag success">+5 this week</span>
+          </div>
+          <div class="stat-card gradient-card">
+            <p>Total Visitors</p>
+            <h2>18.4K</h2>
+            <span class="tag calm">+12% traffic</span>
+          </div>
+          <div class="stat-card gradient-card">
+            <p>Published Content</p>
+            <h2>128</h2>
+            <span class="tag positive">+8 new posts</span>
+          </div>
+          <div class="stat-card gradient-card">
+            <p>System Status</p>
+            <h2>Online</h2>
+            <span class="tag online">Secure & stable</span>
+          </div>
+        </section>
+
+        <section class="layout-grid">
+          <div class="chart-card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Visitors Overview</p>
+                <h2>Traffic analytics</h2>
+              </div>
+              <span class="badge">Real-time</span>
+            </div>
+            <canvas id="visitorsChart" width="600" height="260"></canvas>
+          </div>
+
+          <div class="activity-card">
+            <div class="card-header">
+              <div>
+                <p class="eyebrow">Recent Activity</p>
+                <h2>Team updates</h2>
+              </div>
+              <span class="badge soft">Live feed</span>
+            </div>
+            <ul class="activity-list" id="activityList"></ul>
+          </div>
+        </section>
+
+        <section class="section-table" id="team-management">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Team Management</p>
+              <h2>Manage members</h2>
+            </div>
+            <button class="btn" id="addMemberBtn">Add New Member</button>
+          </div>
+          <div class="table-card">
+            <table>
+              <thead>
+                <tr>
+                  <th>Photo</th>
+                  <th>Name</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="teamTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="quick-actions" id="content-manager">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Quick Actions</p>
+              <h2>Speed up your workflow</h2>
+            </div>
+          </div>
+          <div class="quick-grid">
+            <div class="action-card" data-action="add-member">
+              <span class="action-icon">➕</span>
+              <h3>Add Member</h3>
+              <p>Invite new team members with custom roles.</p>
+            </div>
+            <div class="action-card" data-action="create-post">
+              <span class="action-icon">✍️</span>
+              <h3>Create Post</h3>
+              <p>Publish new content for the team or clients.</p>
+            </div>
+            <div class="action-card" data-action="upload-media">
+              <span class="action-icon">📤</span>
+              <h3>Upload Media</h3>
+              <p>Save images, videos, and documents to the library.</p>
+            </div>
+            <div class="action-card" data-action="view-analytics">
+              <span class="action-icon">📊</span>
+              <h3>View Analytics</h3>
+              <p>Track metrics and system performance in real time.</p>
+            </div>
+            <div class="action-card" data-action="system-settings">
+              <span class="action-icon">🛠️</span>
+              <h3>System Settings</h3>
+              <p>Configure security, access, and platform rules.</p>
+            </div>
+            <div class="action-card" data-action="manage-admins">
+              <span class="action-icon">👑</span>
+              <h3>Manage Admins</h3>
+              <p>Control roles and access for administrators.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div class="modal" id="memberModal" aria-hidden="true">
+        <div class="modal-backdrop" data-action="close"></div>
+        <div class="modal-panel">
+          <div class="modal-header">
+            <div>
+              <p class="eyebrow">Team member</p>
+              <h2 id="modalTitle">Add New Member</h2>
+            </div>
+            <button class="modal-close" data-action="close">✕</button>
+          </div>
+          <form id="memberForm" class="modal-form">
+            <label>
+              Name
+              <input
+                type="text"
+                id="memberName"
+                placeholder="Full name"
+                required
+              />
+            </label>
+            <label>
+              Role
+              <input type="text" id="memberRole" placeholder="Role" required />
+            </label>
+            <label>
+              Status
+              <select id="memberStatus">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </label>
+            <label>
+              Photo URL
+              <input
+                type="url"
+                id="memberPhoto"
+                placeholder="Image URL"
+                required
+              />
+            </label>
+            <div class="modal-actions">
+              <button type="button" class="btn outlined" data-action="close">
+                Cancel
+              </button>
+              <button type="submit" class="btn">Save Member</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="admin-backend.js"></script>
+    <script src="admin.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
